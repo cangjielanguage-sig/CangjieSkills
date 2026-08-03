@@ -2,9 +2,11 @@
 
 本页整理仓颉编译报错的常见原因、诊断方法、修复方式和验证要点。
 
-示例分为可独立编译的最小代码和依赖当前场景上下文的替换片段。修正代码未重复声明的类型、导入或辅助函数沿用同一场景的问题代码；出现业务占位函数时，必须替换为目标项目的真实接口，不能把片段单独复制后声称已经验证。
+代码示例分为可独立编译的最小示例和依赖当前场景的替换片段。替换片段沿用同一场景中已声明的类型、导入和辅助函数，业务接口需接入目标项目的真实实现。
 
-先保留原始 `cjc`/`cjpm` 命令、退出码、SDK 和从第一条开始的完整诊断。不要先执行 `clean`，也不要追逐最后一条级联错误。可直接由 `cjc` 编译的最小文件使用稳定诊断：
+可执行 DT 优先沿用目标项目已有测试结构；项目没有现成用例时参考 `cangjie-std` 的 `std.unittest` 文档。
+
+首先记录原始 `cjc`/`cjpm` 命令、退出码、SDK 和从第一条开始的完整诊断，再决定是否执行 `clean`。根因分析从最早且能够解释后续错误的诊断开始。可直接由 `cjc` 编译的最小文件使用稳定诊断：
 
 ```shell
 cjc --diagnostic-format=json path/to/main.cj
@@ -49,9 +51,9 @@ func tryParseCount(raw: String): ?Int64 {
 
 1. 保存第一条类型诊断及其源代码位置，确认 `raw` 来自常量、配置、命令行还是外部数据，并让调用方明确解析失败应抛异常还是返回 `None`。用一个合法值和一个非法值编译、运行最小路径，不能只验证错误代码“变得可编译”。
 
-2. `Int64.parse(raw)` 解析失败时抛出 `IllegalArgumentException`；`Int64.tryParse(raw)` 解析失败时返回 `None`。DT 同时覆盖合法值、空字符串、非数字、边界值和调用方的 `None` 分支。
+2. `Int64.parse(raw)` 对空字符串、格式非法和超出 `Int64` 范围等解析失败均抛出 `IllegalArgumentException`；`Int64.tryParse(raw)` 对这些失败返回 `None`。DT 同时覆盖合法值、空字符串、非数字、边界值和调用方的 `None` 分支，不把两种 API 的失败结果写成“视实现而定”。
 
-3. 缺少业务输入语义时，只说明可选方案，不擅自决定抛异常、返回 `None` 或静默使用默认值。
+3. 缺少业务输入语义时，只说明可选方案，不擅自决定抛异常、返回 `None` 或静默使用默认值；修复代码和备选示例中也不得写入无业务依据的 `Int64.tryParse(raw) ?? 0`、空字符串或其他默认值。
 
 ### 1.2 安全向下转型与 Option
 
@@ -371,7 +373,7 @@ let count: Int64 = @KeepValue(1)
 
 常见表现包括：宏源码本身可编译，但调用模块没有声明宏包依赖、依赖路径错误，或交叉编译时没有按目标平台配置宏产物。
 
-宏定义必须位于以 `macro package` 声明的包中。直接使用 `cjc` 编译宏包时需要 `--compile-macro`；SDK 1.1.3 的 `cjpm` 源码依赖会识别宏包，不要求在 `[package]` 中额外填写 `compile-option = "--compile-macro"`。直接 `cjc` 与 `cjpm` 的依赖和产物查找方式不同，不能混用命令假设。
+宏定义必须位于以 `macro package` 声明的包中。直接使用 `cjc` 编译宏包时需要 `--compile-macro`；`cjpm` 通过源码依赖识别宏包，无需在 `[package]` 中额外填写 `compile-option = "--compile-macro"`。直接 `cjc` 与 `cjpm` 使用不同的依赖和产物查找方式。
 
 错误代码：
 
@@ -455,7 +457,7 @@ main() {
 
 2. 先用最小 C 函数验证声明与 ABI，再按原构建方式链接，最后直接运行真实产物验证动态库装载。修改 rpath、环境变量或系统搜索路径前先说明影响范围。
 
-3. 缺少目标平台库、头文件/ABI 说明或无法检查导出符号时，只报告已确认的失败层级，不猜测函数签名。
+3. 函数签名以目标平台库、头文件、ABI 说明和导出符号为依据；材料不完整时记录已确认的失败层级和待验证项。
 
 ### 4.2 链接符号与库搜索路径
 
@@ -501,7 +503,7 @@ main() {
 
 2. 用一个最小 C 导出函数确认符号与签名，再按项目原方式链接；不通过全局复制库文件绕过构建配置。
 
-3. 无法检查目标库导出或缺少头文件/ABI 契约时，不猜测 foreign 签名。
+3. foreign 签名以目标库导出、头文件和 ABI 契约为依据；材料不完整时保留待验证项。
 
 ### 4.3 目标架构、ABI 与动态库装载
 
@@ -646,7 +648,7 @@ main() {
 
 #### 诊断与修复
 
-1. 保存条件表达式的静态类型和上下文期望类型；对 `Option` 明确检查 `Some/None`，对集合和字符串明确比较 `size` 或业务状态，不凭其他语言习惯猜测真假。
+1. 保存条件表达式的静态类型和上下文期望类型；对 `Option` 明确检查 `Some/None`，对集合和字符串明确比较 `size` 或业务状态，条件语义以仓颉的 `Bool` 类型要求为准。
 
 2. 为作为值使用的 `if` 补齐语义真实的 `else`，并检查每个分支最后一个表达式。DT 至少覆盖条件为真、为假以及导致不同返回分支的边界输入。
 
@@ -1039,7 +1041,7 @@ func describe(state: State): String {
 
 常见表现包括：`cjpm.toml` 缺少必填字段、同时声明 `[package]` 和 `[workspace]`、`output-type` 与入口代码不匹配，或者当前 cjc 低于 `cjc-version` 要求。
 
-单模块的 `[package]` 必须包含 `cjc-version`、`name`、`version` 和 `output-type`；`output-type` 使用 `executable`、`static` 或 `dynamic`。工作空间使用 `[workspace]` 和 `members`，与 `[package]` 互斥。`cjc-version` 表示最低编译器版本要求，不应用于伪装当前 SDK 版本。
+单模块的 `[package]` 必须包含 `cjc-version`、`name`、`version` 和 `output-type`；`output-type` 使用 `executable`、`static` 或 `dynamic`。工作空间使用 `[workspace]` 和 `members`，与 `[package]` 互斥。`cjc-version` 表示项目要求的最低编译器版本，应按兼容性范围设置。
 
 错误代码：
 
@@ -1072,7 +1074,7 @@ output-type = "executable"
 
 2. 只补齐或修正与失败直接相关的字段；版本不满足时切换到符合要求的 SDK，或在确认源码兼容后调整最低版本。重跑 `cjpm check` 和原始构建命令。
 
-3. 不为了让本机通过而无依据降低 `cjc-version`，也不把 workspace 临时改成 package 后声称原工程已修复。
+3. 调整 `cjc-version` 或 workspace/package 结构时，以项目兼容性要求和原工程构建结果作为验证依据。
 
 ### 9.2 依赖路径、循环依赖与锁文件
 
@@ -1244,7 +1246,7 @@ cjc --diagnostic-format=json minimized.cj -o minimized
 
 常见表现包括：同一提交在另一台机器或升级后不能编译、`cjc` 与 `cjpm` 来自不同 SDK、目标三元组变化，或者只有 Debug/Release/特定 target 失败。
 
-复现环境不仅包含语言版本，还包含 cjc/cjpm 实际路径、SDK 组件、target triple、构建 Profile、条件编译、标准库/扩展库和链接工具。版本差异只能通过同一源码、同一命令和可控环境对照判断，不能根据错误文字猜测回归。
+复现环境不仅包含语言版本，还包含 cjc/cjpm 实际路径、SDK 组件、target triple、构建 Profile、条件编译、标准库/扩展库和链接工具。版本回归结论应来自同一源码、同一命令和可控环境下的对照结果。
 
 错误代码：
 

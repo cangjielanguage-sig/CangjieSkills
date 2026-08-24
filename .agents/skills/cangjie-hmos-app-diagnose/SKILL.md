@@ -1,6 +1,6 @@
 ---
 name: cangjie-hmos-app-diagnose
-description: "HarmonyOS app runtime and UI diagnosis. Use after a HarmonyOS app build/install exists and the user asks to inspect device screenshots, component trees, hilog logs, crashes, ANR, runtime exceptions, or visual behavior. Not for source code generation or reference lookup."
+description: "HarmonyOS app runtime and UI diagnosis with optional DevEco CLI preparation for that workflow. Use after an app build/install exists and the user asks to inspect screenshots, component trees, hilog, crashes, ANR, runtime exceptions, or visual behavior; also use when the user explicitly asks to prepare DevEco CLI for this diagnosis workflow. Not for source code generation or reference lookup."
 ---
 
 # HarmonyOS 应用运行诊断 Skill
@@ -15,7 +15,30 @@ description: "HarmonyOS app runtime and UI diagnosis. Use after a HarmonyOS app 
 - 应用崩溃（Crash）、白屏、闪退、ANR
 - 抓取运行日志定位业务逻辑错误或异常堆栈
 
+## 可选嵌套增强
+
+进入本 Skill 时按当前操作系统和 shell 只探测一次 `devecocli`：
+
+```powershell
+# PowerShell（Windows，或 macOS 上的 pwsh）
+Get-Command devecocli -ErrorAction SilentlyContinue
+```
+
+```bash
+# macOS / Linux 的 zsh、bash
+command -v devecocli
+```
+
+- 探测命令取决于当前 shell，而不只是操作系统：macOS 默认 zsh 使用 `command -v`；若当前实际运行在 PowerShell，则仍使用 `Get-Command`。
+- 用户明确要求检测、安装、升级、修复或配置 DevEco CLI / MCP 时，加载同目录子 Skill `deveco-cli-setup/SKILL.md`；普通诊断不得因为未找到 CLI 自动进入 setup。
+- 未找到且用户只是要求普通诊断时，不安装、不配置，直接执行下方原有诊断流程。
+- 找到且当前诊断需要 CLI 增强时，提示可用 `devecocli --help` 和各级 `--help` 查看当前版本能力，并加载同目录子 Skill `deveco-cli-enhance/SKILL.md`。
+- 子 Skill 只在下方标号挂接点补充设备、模拟器、运行、UI 和日志能力；父 Skill 始终拥有原流程及最终诊断结论。
+- 某项 CLI 能力首次调用失败、命令不存在或结果不满足当前任务时，本轮标记该能力不可用，不换参数反复尝试，立即回到当前父步骤。互不依赖的其它挂接点仍可按需调用一次。
+
 ## 前置条件
+
+以下条件只约束实际应用诊断；仅执行 CLI setup 时不要求已有构建、设备或 HAP，setup 子 Skill 完成后即可返回。
 
 - 构建已通过（`BUILD SUCCESSFUL`）
 - `hdc list targets` 有可用设备（模拟器或真机）
@@ -32,6 +55,8 @@ hdc list targets
 - 输出含 `127.0.0.1:<port>` → 模拟器，后续传 `--emulator <port>`
 - 输出为设备 SN → USB 设备，不传 `--emulator`
 - 输出为空 → 先启动模拟器或连接设备
+
+**挂接点 1（设备与模拟器）**：已加载子 Skill 时，在 HDC 结果之后按其“挂接点 1”补充结构化设备详情、未运行模拟器管理或诊断场景注入；完成或失败后继续步骤 2。
 
 ### 步骤 2：采集 UI 状态
 
@@ -70,6 +95,8 @@ hdc file recv /data/local/tmp/layout.json ./layout.json
 - `screenshot.png` — 视觉表现
 - `layout.json` — 控件树（结构事实）
 - `ui_summary.md` — 统计摘要
+
+**挂接点 2（运行与 UI 取证）**：已加载子 Skill 时，只有确认 `build.py` 构建成功且产物存在，才可在采集前按其“挂接点 2A”运行既有产物；在原有截图与控件树采集前后，可按“挂接点 2B”补充窗口、节点和指定显示屏信息。CLI 运行成功时原脚本可使用 `--no-launch`，否则仍执行原 `--hap` 流程。
 
 ### 步骤 3：自动生成并执行交互场景
 
@@ -126,6 +153,8 @@ python "<skills_dir>/cangjie-hmos-app-diagnose/ui_capture.py" \
 - `ui_capture_output/interaction_report.md` — 执行报告
 - `ui_capture_output/snapshot_<label>/` — 中间快照
 
+**挂接点 3（UI 单步探针）**：已加载子 Skill 且需要在编写场景前确认单个节点或交互时，可按其“挂接点 3”执行一次原子操作；完整场景、等待、快照、断言、diff 与报告仍执行本步骤原流程。
+
 ### 步骤 4：hilog 日志采集
 
 以下情况**必须**采集日志：崩溃/闪退/白屏/ANR、断言失败、截图异常但控件树正常、业务逻辑不符预期。
@@ -149,6 +178,8 @@ hdc shell hilog | Select-String "<bundleName>" > ./hilog_app.txt
 hdc shell "hilog -T AceAbility" > ./hilog_ace.txt
 # 按级别：-L E（ERROR+FATAL）、-L F（仅FATAL）、-L W（WARN及以上）
 ```
+
+**挂接点 4（日志聚焦）**：已加载子 Skill 时，可按其“挂接点 4”补充应用级、时间窗、尾行或崩溃日志；`hilog -r`、全量落盘与错误文件归档仍由本步骤完成。
 
 **崩溃模式速查表**：
 
@@ -221,9 +252,11 @@ hdc shell "hilog -T AceAbility" > ./hilog_ace.txt
 
 ## 核心原则
 
-1. **三重验证**：截图 + 控件树 + hilog，冲突时以控件树和日志为准
-2. **只基于数据**：控件树和日志中没有的信息不下结论
-3. **崩溃优先**：FATAL/ERROR 优先于 UI 细节
-4. **聚焦可执行**：每个问题给出明确修复方向
-5. **源码驱动场景**：事件绑定与可交互节点交叉得出，不凭空猜测
-6. **不过度设计**：正常且无异常时标注"无需改动"
+1. **父流程完整**：HDC、`ui_capture.py`、场景、断言、diff、日志归档、分析和报告始终保留
+2. **子 Skill 可选**：CLI 可用时按需加载增强子 Skill；只有用户明确要求改变 CLI 环境时才加载 setup 子 Skill
+3. **三重验证**：截图 + 控件树 + hilog，冲突时以控件树和日志为准
+4. **只基于数据**：控件树和日志中没有的信息不下结论
+5. **崩溃优先**：FATAL/ERROR 优先于 UI 细节
+6. **聚焦可执行**：每个问题给出明确修复方向
+7. **源码驱动场景**：事件绑定与可交互节点交叉得出，不凭空猜测
+8. **不过度设计**：正常且无异常时标注"无需改动"

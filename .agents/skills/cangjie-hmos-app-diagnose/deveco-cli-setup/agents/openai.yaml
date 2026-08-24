@@ -1,0 +1,6 @@
+interface:
+  display_name: "DevEco CLI 诊断协同配置"
+  short_description: "按需配置诊断流程使用的 DevEco CLI 协同环境"
+  default_prompt: "请在 $cangjie-hmos-app-diagnose 中加载 $deveco-cli-setup，检测当前环境并按我的明确要求准备 DevEco CLI 协同能力。"
+policy:
+  allow_implicit_invocation: false

@@ -11,6 +11,10 @@ description: "HarmonyOS/HMOS app build and packaging guidance. Use for real app 
 
 ## 构建流程
 
+### 固定构建后端
+
+仓颉鸿蒙项目构建执行本 Skill 的 `build.py`，禁止调用 `devecocli build` 或 `devecocli build clean`，也不因构建请求触发 DevEco CLI setup。
+
 ### 步骤 1：执行构建
 
 ```bash

@@ -1,5 +1,5 @@
 name: cj-hmos-diagnose
 version: "1.0.0"
-description: 鸿蒙应用截图、控件树、hilog 采集与运行诊断。
+description: 鸿蒙应用截图、控件树、hilog 采集、运行诊断与可选 DevEco CLI 协同。
 skills:
   - cangjie-hmos-app-diagnose

@@ -29,6 +29,16 @@ DEVECO_HOME_MACOS = "/Applications/DevEco-Studio.app/Contents"
 
 仓颉 SDK 路径会自动检测，无需手动配置。**改完即可使用。**
 
+## 安装后可选启用 DevEco CLI 协同
+
+Skills 安装完成后，可让 `cangjie-hmos-app-diagnose` 按明确请求加载嵌套的 `deveco-cli-setup`，检测并准备 DevEco CLI：
+
+```text
+请使用 $cangjie-hmos-app-diagnose，并加载其子 Skill $deveco-cli-setup 检测当前环境，按检测结果启用 DevEco CLI 协同。
+```
+
+setup 子 Skill 会区分“已经安装”、“PATH 异常”、“安装损坏”和“尚未安装”场景；安装、升级、持久 PATH、扩展操作或 MCP 配置前会先请求确认。它不会因普通诊断缺少 CLI 自动触发，也不会通过 `devecocli init --skill` 或 `devecocli skills add` 安装、覆盖本仓库 Skills。
+
 ## 开发样例
 
 | 读书应用 | 电影院选座应用 |
@@ -46,7 +56,7 @@ DEVECO_HOME_MACOS = "/Applications/DevEco-Studio.app/Contents"
 | | `cangjie-hmos-build` | 标准构建与日志采集，失败按固定优先级排查（Evolution→基础技能→文档检索） |
 | | `cangjie-hmos-evolution` | 仅沉淀 BUILD SUCCESSFUL 后的已验证经验，失败排查优先复用历史记录 |
 | | `cangjie-hmos-stdx` | 鸿蒙项目 stdx 依赖自动解压与 `entry/cjpm.toml` 路径配置 |
-| | `cangjie-hmos-app-diagnose` | 构建成功后采集截图与控件树、抓取 hilog 日志，结合源码生成交互测试场景，进行 UI 验证与运行时崩溃/异常诊断 |
+| | `cangjie-hmos-app-diagnose` | 构建成功后采集截图、控件树和 hilog 并生成交互场景；嵌套 `deveco-cli-enhance` 补充诊断能力，或按明确请求加载 `deveco-cli-setup` 准备 CLI 环境 |
 | **仓颉语言** | `cangjie-lang-features` | 仓颉语言核心特性优先参考（语法、类型、泛型、并发、项目管理等） |
 | **互操作** | `cangjie-arkts-interop` | 仓颉与 ArkTS 互操作实战（@Interop 宏优先，库方式兜底） |
 | **标准库** | `cangjie-std` | 仓颉标准库常用功能速查（核心类型、集合、IO、网络、并发、正则等） |

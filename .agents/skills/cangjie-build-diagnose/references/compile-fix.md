@@ -4,7 +4,7 @@
 
 代码示例分为可独立编译的最小示例和依赖当前场景的替换片段。替换片段沿用同一场景中已声明的类型、导入和辅助函数，业务接口需接入目标项目的真实实现。
 
-可执行 DT 优先沿用目标项目已有测试结构；项目没有现成用例时参考 `cangjie-std` 的 `std.unittest` 文档。
+可执行 DT 优先沿用目标项目已有测试结构；项目没有现成用例时参考 `cangjie-coding` 中的 `std.unittest` 文档。
 
 首先记录原始 `cjc`/`cjpm` 命令、退出码、SDK 和从第一条开始的完整诊断，再决定是否执行 `clean`。根因分析从最早且能够解释后续错误的诊断开始。可直接由 `cjc` 编译的最小文件使用稳定诊断：
 
@@ -380,7 +380,7 @@ let count: Int64 = @KeepValue(1)
 ```toml
 # app/cjpm.toml
 [package]
-cjc-version = "1.1.3"
+cjc-version = "1.0.5"
 name = "app"
 version = "1.0.0"
 output-type = "executable"
@@ -396,7 +396,7 @@ macros = { path = "../macro" } # 实际宏模块目录是 ../macros
 ```toml
 # app/cjpm.toml
 [package]
-cjc-version = "1.1.3"
+cjc-version = "1.0.5"
 name = "app"
 version = "1.0.0"
 output-type = "executable"
@@ -1047,7 +1047,7 @@ func describe(state: State): String {
 
 ```toml
 [package]
-cjc-version = "1.1.3"
+cjc-version = "1.0.5"
 name = "demo"
 version = "1.0.0"
 output-type = "executable"
@@ -1062,7 +1062,7 @@ members = ["libs/core"] # [package] 与 [workspace] 不能同时存在
 
 ```toml
 [package]
-cjc-version = "1.1.3"
+cjc-version = "1.0.5"
 name = "demo"
 version = "1.0.0"
 output-type = "executable"

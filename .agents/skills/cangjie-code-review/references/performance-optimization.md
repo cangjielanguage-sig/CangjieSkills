@@ -15,7 +15,7 @@ cjpm bench
 cjpm bench --filter "目标基准名称"
 ```
 
-仓颉基准函数使用 `@Bench` 宏。需要给出可执行基准代码时，先查询 `cangjie-std` 的 `std.unittest` 文档或复用项目已有 `@Bench` 结构，数据准备应移出被测函数。
+仓颉基准函数使用 `@Bench` 宏。需要给出可执行基准代码时，先查询 `cangjie-coding` 中的 `std.unittest` 文档或复用项目已有 `@Bench` 结构，数据准备应移出被测函数。
 
 基准命令参数以当前 SDK 的 `cjpm bench --help` 为准。
 

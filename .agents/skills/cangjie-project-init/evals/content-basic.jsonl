@@ -1,0 +1,4 @@
+{"id":"path-default","input":"当前 PATH 中已有 cjc 和 cjpm，初始化仓颉工程前需要做什么工具检查？","expected_patterns":["PATH","cjc --version","cjpm --version","版本"],"min_score":0.8}
+{"id":"first-executable","input":"在空目录初始化一个名为 demo 的仓颉命令行工程，如何完成首次构建和运行验证？","expected_patterns":["cjpm init","--name demo","--type=executable","cjpm.toml","src/main.cj","cjpm build -V","cjpm run --skip-build","退出码"],"min_score":0.8}
+{"id":"library-consumer","input":"初始化 static 或 dynamic 库之后，怎样确认库确实生成并能被使用，而不只看构建返回成功？","expected_patterns":[".cj",".cjo","消费","dependencies","42"],"min_score":0.8}
+{"id":"project-routing","input":"单文件 main、通用 cjpm 工程和新建 HarmonyOS 应用分别如何选择初始化入口？已有 cjpm.toml 时怎么处理？","expected_patterns":["cangjie-cjc","cangjie-project-init","cangjie-hmos-project-init","cjpm.toml","覆盖"],"min_score":0.8}

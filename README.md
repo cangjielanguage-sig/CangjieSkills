@@ -58,6 +58,9 @@ setup 子 Skill 会区分“已经安装”、“PATH 异常”、“安装损�
 | | `cangjie-hmos-stdx` | 鸿蒙项目 stdx 依赖自动解压与 `entry/cjpm.toml` 路径配置 |
 | | `cangjie-hmos-app-diagnose` | 构建成功后采集截图、控件树和 hilog 并生成交互场景；嵌套 `deveco-cli-enhance` 补充诊断能力，或按明确请求加载 `deveco-cli-setup` 准备 CLI 环境 |
 | **仓颉语言** | `cangjie-lang-features` | 仓颉语言核心特性优先参考（语法、类型、泛型、并发、项目管理等） |
+| **工具链** | `cangjie-cjc` | 单文件与源码包编译、编译/链接选项、交叉编译与增量编译 |
+| | `cangjie-build-diagnose` | cjpm/cjc 日志解析，语法、类型、废弃 API、依赖、链接与平台问题修复及重建验证 |
+| | `cangjie-project-init` | SDK 选择/安装、环境配置、最小 cjpm 工程初始化与首次构建运行 |
 | **互操作** | `cangjie-arkts-interop` | 仓颉与 ArkTS 互操作实战（@Interop 宏优先，库方式兜底） |
 | **标准库** | `cangjie-std` | 仓颉标准库常用功能速查（核心类型、集合、IO、网络、并发、正则等） |
 | | `cangjie-stdx` | 仓颉扩展标准库速查（JSON、日志、编码、HTTP、WebSocket、TLS 等） |

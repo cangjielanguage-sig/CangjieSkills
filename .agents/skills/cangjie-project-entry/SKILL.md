@@ -15,6 +15,8 @@ description: "Routing gateway for broad Cangjie tasks and .cj code filling. Use 
 2. 本地项目包含 `cjpm.toml`、workspace、package/import 结构、依赖可见性、`no '.cj' file`、`cyclic dependency`、`can not find dependencies` 等包管理信号：先加载 `cangjie-package-manage`。
 3. HarmonyOS/HMOS 应用、Hvigor、ohpm、`build-profile.json5`、`oh-package.json5`、`SyncCangjieResource`、设备运行或平台 API 文档：按后续路由加载对应 HarmonyOS Skill。
 4. `.cj` 文件含 `@Entry`、`@Component`、`build()`、`@State`、`@Prop`、`@Link`、`@Observed`、`ForEach` 或 `LazyForEach` 等 ArkUI 信号：同时加载 `cangjie-hmos-arkui`，并保留 `cangjie-lang-features` + `cangjie-std` 的通用写入门禁；不要因出现 `build()` 就误路由到 `cangjie-hmos-build`。
+5. SDK 选择/安装、PATH、cjc/cjpm 可用性或新建通用 cjpm 工程：加载 `cangjie-project-init`；单文件 main、直接 cjc 编译、选项、交叉/增量编译加载 `cangjie-cjc`。这些工具链任务不因出现“构建”就自动进入鸿蒙构建。
+6. cjpm/cjc 构建失败、告警或废弃 API 迁移：加载 `cangjie-build-diagnose`；存在真实包管理信号时配合 `cangjie-package-manage`。HarmonyOS 工程仍使用 `cangjie-hmos-build` 作为完整构建入口。
 
 ## 如何加载 cangjie-package-manage
 
@@ -39,7 +41,10 @@ description: "Routing gateway for broad Cangjie tasks and .cj code filling. Use 
 
 - 独立函数 / 孤立 `.cj` 片段：使用 `cangjie-lang-features` + `cangjie-std`；需要且可用扩展库时加 `cangjie-stdx`。
 - 本地 cjpm/package/import 问题：使用 `cangjie-package-manage`。
-- 构建、Hvigor、ohpm 深度排查：使用 `cangjie-hmos-build`；若同时有 cjpm/package 信号，先用 `cangjie-package-manage`。
+- SDK 环境准备 / 最小通用 cjpm 工程：[cangjie-project-init](../cangjie-project-init/SKILL.md)。
+- 单文件 main / cjc 选项 / 交叉与增量编译：[cangjie-cjc](../cangjie-cjc/SKILL.md)。
+- cjpm/cjc 日志诊断与修复验证：[cangjie-build-diagnose](../cangjie-build-diagnose/SKILL.md)。
+- HarmonyOS 构建、Hvigor、ohpm 深度排查：使用 `cangjie-hmos-build`；若同时有 cjpm/package 信号，先用 `cangjie-package-manage`。
 - 鸿蒙 API、组件、开发指南查询：使用 `cangjie-hmos-doc-search`。
 - ArkUI 声明式 UI、`build()` 规则、状态宏与渲染控制：使用 `cangjie-hmos-arkui`；如需写入 `.cj`，同时使用 `cangjie-lang-features` + `cangjie-std`。
 - 纯仓颉语言特性：使用 `cangjie-lang-features`。

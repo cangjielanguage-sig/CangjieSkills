@@ -1,0 +1,9 @@
+{"id":"discover-single-main","input":"写一个仓颉单文件 main.cj，直接编译并运行，不创建工程。","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-project-init","cangjie-hmos-build"],"min_rank":3}
+{"id":"discover-native-library","input":"把仓颉源码包编译为静态库和动态库，并给出消费端的导入、链接命令。","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-hmos-build"],"min_rank":3}
+{"id":"discover-compiler-options","input":"仓颉 cjc 的 -g、-O0、--output-dir 和 -L/-l 应该怎样使用？","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}
+{"id":"discover-cross-compile","input":"需要用 cjc 为另一个目标架构编译仓颉库，如何配置 target、sysroot 和链接参数？","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-hmos-build"],"min_rank":3}
+{"id":"discover-incremental","input":"如何启用仓颉函数粒度增量编译，它和 cjpm build -i 有什么区别？","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}
+{"id":"exclude-link-failure","input":"纯 cjpm 命令行工程链接报 undefined reference，请根据错误日志定位并修复。","expected_skills":["cangjie-build-diagnose"],"forbidden_skills":["cangjie-cjc"],"min_rank":3}
+{"id":"exclude-hvigor-build","input":"鸿蒙工程 Hvigor assembleHap 构建失败，帮我排查 ohpm 和 build-profile.json5。","expected_skills":["cangjie-hmos-build"],"forbidden_skills":["cangjie-cjc"],"min_rank":3}
+{"id":"exclude-project-init","input":"帮我新建一个通用仓颉 cjpm 命令行工程，完成首次构建和运行。","expected_skills":["cangjie-project-init"],"forbidden_skills":["cangjie-cjc"],"min_rank":3}
+{"id":"exclude-package-layout","input":"已有 cjpm 工程报 no .cj file，帮我检查 src-dir 和 package 目录结构。","expected_skills":["cangjie-package-manage"],"forbidden_skills":["cangjie-cjc"],"min_rank":3}

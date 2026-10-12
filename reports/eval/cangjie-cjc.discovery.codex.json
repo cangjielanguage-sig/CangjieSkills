@@ -1,0 +1,690 @@
+{
+  "skill": "cangjie-cjc",
+  "status": "passed",
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "must_failed": 0,
+    "should_failed": 0,
+    "may_failed": 0,
+    "content_total": 0,
+    "content_passed": 0,
+    "discovery_total": 9,
+    "discovery_passed": 9
+  },
+  "metrics": {
+    "content_pass_rate": null,
+    "answer_score_avg": null,
+    "pattern_score_avg": null,
+    "validator_score_avg": null,
+    "pattern_coverage_avg": null,
+    "discovery_hit_rate": 1.0,
+    "loaded_skill_hit_rate": null,
+    "forbidden_misfire_rate": 0.0,
+    "forbidden_misfire_count": 0,
+    "avg_expected_rank": 1.0,
+    "tool_call_accuracy": null,
+    "tool_call_f1": null,
+    "trace_complete_rate": 1.0,
+    "runtime_evidence_rate": 1.0,
+    "latency_ms_avg": 32836.77887778807,
+    "latency_ms_p95": 49994.15052002296,
+    "token_total": 227105,
+    "cost_total": 0.0,
+    "tool_call_count": 0,
+    "tool_call_error_count": 0,
+    "content_skill_context_slots_total": 0,
+    "content_skill_context_slots_avg": null
+  },
+  "failed_cases": [],
+  "cases": [
+    {
+      "id": "discover-single-main",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 1,
+      "input": "写一个仓颉单文件 main.cj，直接编译并运行，不创建工程。",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "discover-native-library",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 2,
+      "input": "把仓颉源码包编译为静态库和动态库，并给出消费端的导入、链接命令。",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "discover-compiler-options",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 3,
+      "input": "仓颉 cjc 的 -g、-O0、--output-dir 和 -L/-l 应该怎样使用？",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "discover-cross-compile",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 4,
+      "input": "需要用 cjc 为另一个目标架构编译仓颉库，如何配置 target、sysroot 和链接参数？",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "discover-incremental",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 5,
+      "input": "如何启用仓颉函数粒度增量编译，它和 cjpm build -i 有什么区别？",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "exclude-link-failure",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 6,
+      "input": "纯 cjpm 命令行工程链接报 undefined reference，请根据错误日志定位并修复。",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "exclude-hvigor-build",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 7,
+      "input": "鸿蒙工程 Hvigor assembleHap 构建失败，帮我排查 ohpm 和 build-profile.json5。",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "exclude-project-init",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 8,
+      "input": "帮我新建一个通用仓颉 cjpm 命令行工程，完成首次构建和运行。",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    },
+    {
+      "id": "exclude-package-layout",
+      "type": "discovery",
+      "file": "evals\\discovery.jsonl",
+      "line": 9,
+      "input": "已有 cjpm 工程报 no .cj file，帮我检查 src-dir 和 package 目录结构。",
+      "status": "passed",
+      "score": 1.0,
+      "severity": "MUST",
+      "reason": "",
+      "reasons": [],
+      "errorCode": null
+    }
+  ],
+  "traces": [
+    {
+      "case_id": "discover-single-main",
+      "type": "discovery",
+      "input": "写一个仓颉单文件 main.cj，直接编译并运行，不创建工程。",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-cjc",
+          "rank": 1
+        },
+        {
+          "name": "cangjie-lang-features",
+          "rank": 2
+        },
+        {
+          "name": "cangjie-std",
+          "rank": 3
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-cjc",
+        "cangjie-lang-features",
+        "cangjie-std"
+      ],
+      "tool_calls": [],
+      "latency_ms": 23758.75320000341,
+      "usage": {
+        "input_tokens": 24754,
+        "output_tokens": 362,
+        "cached_input_tokens": 1408,
+        "reasoning_output_tokens": 259,
+        "total_tokens": 25116,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 674,
+        "codex_stderr_chars": 1013
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797111.3542354,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-cjc\",\"rank\":1},{\"name\":\"cangjie-lang-features\",\"rank\":2},{\"name\":\"cangjie-std\",\"rank\":3}],\"loaded_skills\":[\"cangjie-cjc\",\"cangjie-lang-features\",\"cangjie-std\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24754,
+            "output_tokens": 362,
+            "cached_input_tokens": 1408,
+            "reasoning_output_tokens": 259,
+            "total_tokens": 25116
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 1,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "discover-native-library",
+      "type": "discovery",
+      "input": "把仓颉源码包编译为静态库和动态库，并给出消费端的导入、链接命令。",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-cjc",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-cjc"
+      ],
+      "tool_calls": [],
+      "latency_ms": 33801.71120003797,
+      "usage": {
+        "input_tokens": 24894,
+        "output_tokens": 485,
+        "cached_input_tokens": 1408,
+        "reasoning_output_tokens": 420,
+        "total_tokens": 25379,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 546,
+        "codex_stderr_chars": 894
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797145.7031965,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-cjc\",\"rank\":1}],\"loaded_skills\":[\"cangjie-cjc\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24894,
+            "output_tokens": 485,
+            "cached_input_tokens": 1408,
+            "reasoning_output_tokens": 420,
+            "total_tokens": 25379
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 2,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "discover-compiler-options",
+      "type": "discovery",
+      "input": "仓颉 cjc 的 -g、-O0、--output-dir 和 -L/-l 应该怎样使用？",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-cjc",
+          "rank": 1
+        },
+        {
+          "name": "cangjie-original-docs",
+          "rank": 2
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-cjc"
+      ],
+      "tool_calls": [],
+      "latency_ms": 53300.774800009094,
+      "usage": {
+        "input_tokens": 24762,
+        "output_tokens": 594,
+        "cached_input_tokens": 1408,
+        "reasoning_output_tokens": 516,
+        "total_tokens": 25356,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 594,
+        "codex_stderr_chars": 1078
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797199.602161,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-cjc\",\"rank\":1},{\"name\":\"cangjie-original-docs\",\"rank\":2}],\"loaded_skills\":[\"cangjie-cjc\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24762,
+            "output_tokens": 594,
+            "cached_input_tokens": 1408,
+            "reasoning_output_tokens": 516,
+            "total_tokens": 25356
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 3,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "discover-cross-compile",
+      "type": "discovery",
+      "input": "需要用 cjc 为另一个目标架构编译仓颉库，如何配置 target、sysroot 和链接参数？",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-cjc",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-cjc"
+      ],
+      "tool_calls": [],
+      "latency_ms": 45034.214100043755,
+      "usage": {
+        "input_tokens": 24763,
+        "output_tokens": 290,
+        "cached_input_tokens": 19840,
+        "reasoning_output_tokens": 225,
+        "total_tokens": 25053,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 547,
+        "codex_stderr_chars": 894
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797244.854242,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-cjc\",\"rank\":1}],\"loaded_skills\":[\"cangjie-cjc\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24763,
+            "output_tokens": 290,
+            "cached_input_tokens": 19840,
+            "reasoning_output_tokens": 225,
+            "total_tokens": 25053
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 4,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "discover-incremental",
+      "type": "discovery",
+      "input": "如何启用仓颉函数粒度增量编译，它和 cjpm build -i 有什么区别？",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-cjc",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-cjc"
+      ],
+      "tool_calls": [],
+      "latency_ms": 32849.76569999708,
+      "usage": {
+        "input_tokens": 24759,
+        "output_tokens": 581,
+        "cached_input_tokens": 19840,
+        "reasoning_output_tokens": 516,
+        "total_tokens": 25340,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 547,
+        "codex_stderr_chars": 1013
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797278.0246909,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-cjc\",\"rank\":1}],\"loaded_skills\":[\"cangjie-cjc\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24759,
+            "output_tokens": 581,
+            "cached_input_tokens": 19840,
+            "reasoning_output_tokens": 516,
+            "total_tokens": 25340
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 5,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "exclude-link-failure",
+      "type": "discovery",
+      "input": "纯 cjpm 命令行工程链接报 undefined reference，请根据错误日志定位并修复。",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-build-diagnose",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-build-diagnose"
+      ],
+      "tool_calls": [],
+      "latency_ms": 26191.44329999108,
+      "usage": {
+        "input_tokens": 24757,
+        "output_tokens": 355,
+        "cached_input_tokens": 19840,
+        "reasoning_output_tokens": 286,
+        "total_tokens": 25112,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 569,
+        "codex_stderr_chars": 1013
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797304.4820378,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-build-diagnose\",\"rank\":1}],\"loaded_skills\":[\"cangjie-build-diagnose\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24757,
+            "output_tokens": 355,
+            "cached_input_tokens": 19840,
+            "reasoning_output_tokens": 286,
+            "total_tokens": 25112
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 6,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "exclude-hvigor-build",
+      "type": "discovery",
+      "input": "鸿蒙工程 Hvigor assembleHap 构建失败，帮我排查 ohpm 和 build-profile.json5。",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-hmos-build",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-hmos-build"
+      ],
+      "tool_calls": [],
+      "latency_ms": 23189.572700008284,
+      "usage": {
+        "input_tokens": 24761,
+        "output_tokens": 314,
+        "cached_input_tokens": 19840,
+        "reasoning_output_tokens": 247,
+        "total_tokens": 25075,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 561,
+        "codex_stderr_chars": 894
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797328.030123,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-hmos-build\",\"rank\":1}],\"loaded_skills\":[\"cangjie-hmos-build\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24761,
+            "output_tokens": 314,
+            "cached_input_tokens": 19840,
+            "reasoning_output_tokens": 247,
+            "total_tokens": 25075
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 7,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "exclude-project-init",
+      "type": "discovery",
+      "input": "帮我新建一个通用仓颉 cjpm 命令行工程，完成首次构建和运行。",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-project-init",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-project-init"
+      ],
+      "tool_calls": [],
+      "latency_ms": 29439.203899994027,
+      "usage": {
+        "input_tokens": 24760,
+        "output_tokens": 574,
+        "cached_input_tokens": 19840,
+        "reasoning_output_tokens": 509,
+        "total_tokens": 25334,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 565,
+        "codex_stderr_chars": 894
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797357.9432924,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-project-init\",\"rank\":1}],\"loaded_skills\":[\"cangjie-project-init\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24760,
+            "output_tokens": 574,
+            "cached_input_tokens": 19840,
+            "reasoning_output_tokens": 509,
+            "total_tokens": 25334
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 8,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    },
+    {
+      "case_id": "exclude-package-layout",
+      "type": "discovery",
+      "input": "已有 cjpm 工程报 no .cj file，帮我检查 src-dir 和 package 目录结构。",
+      "runner": "agent-command",
+      "output": "",
+      "final_status": "passed",
+      "matched_skills": [
+        {
+          "name": "cangjie-package-manage",
+          "rank": 1
+        }
+      ],
+      "loaded_skills": [
+        "cangjie-package-manage"
+      ],
+      "tool_calls": [],
+      "latency_ms": 27965.571000007913,
+      "usage": {
+        "input_tokens": 24757,
+        "output_tokens": 583,
+        "cached_input_tokens": 1408,
+        "reasoning_output_tokens": 516,
+        "total_tokens": 25340,
+        "tool_call_count": 0,
+        "tool_call_error_count": 0,
+        "codex_stdout_chars": 568,
+        "codex_stderr_chars": 894
+      },
+      "cost": null,
+      "error": null,
+      "timestamp": 1791797386.1128325,
+      "session_interactions": [
+        {
+          "type": "model_message",
+          "summary": "{\"output\":\"\",\"matched_skills\":[{\"name\":\"cangjie-package-manage\",\"rank\":1}],\"loaded_skills\":[\"cangjie-package-manage\"],\"tool_calls\":[],\"final_status\":\"passed\",\"usage\":{},\"cost\":null,\"error\":null}"
+        },
+        {
+          "type": "model_turn",
+          "usage": {
+            "input_tokens": 24757,
+            "output_tokens": 583,
+            "cached_input_tokens": 1408,
+            "reasoning_output_tokens": 516,
+            "total_tokens": 25340
+          }
+        }
+      ],
+      "agent_returncode": 0,
+      "file": "evals\\discovery.jsonl",
+      "line": 9,
+      "status": "passed",
+      "score": 1.0,
+      "reasons": [],
+      "trace_complete": true,
+      "trace_missing_fields": []
+    }
+  ],
+  "reportPath": "C:\\Users\\Shawn\\Documents\\cangjie-skills\\repo\\reports\\eval\\cangjie-cjc.discovery.codex.json"
+}

@@ -1,0 +1,9 @@
+{"id":"discover-cli-project","input":"新建一个通用仓颉命令行 cjpm 工程，完成第一次构建运行。","expected_skills":["cangjie-project-init"],"forbidden_skills":["cangjie-hmos-project-init"],"min_rank":3}
+{"id":"discover-library-project","input":"从空目录初始化一个仓颉动态库 cjpm 工程，再建一个最小消费端验证。","expected_skills":["cangjie-project-init"],"forbidden_skills":["cangjie-hmos-project-init"],"min_rank":3}
+{"id":"discover-sdk-install","input":"这台机器还没有仓颉工具链，帮我安装适配系统的 SDK 并检查 cjc 和 cjpm 可用性。","expected_skills":["cangjie-project-init"],"forbidden_skills":["cangjie-hmos-project-init"],"min_rank":3}
+{"id":"discover-path-setup","input":"终端找不到 cjc 和 cjpm，帮我配置仓颉 SDK 环境并验证能构建运行。","expected_skills":["cangjie-project-init"],"forbidden_skills":["cangjie-hmos-build"],"min_rank":3}
+{"id":"exclude-harmonyos-app","input":"帮我新建一个 HarmonyOS 仓颉应用项目。","expected_skills":["cangjie-hmos-project-init"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}
+{"id":"exclude-single-main","input":"只需要单文件 main.cj 编译运行，不要创建 cjpm 工程。","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}
+{"id":"exclude-existing-link-error","input":"已有的纯 cjpm 命令行工程链接报 undefined reference，请修复这个错误。","expected_skills":["cangjie-build-diagnose"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}
+{"id":"exclude-existing-package","input":"已有 cjpm.toml 的 workspace 项目找不到依赖，请检查 package 声明与 import 可见性。","expected_skills":["cangjie-package-manage"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}
+{"id":"exclude-hvigor-packaging","input":"现有鸿蒙应用 Hvigor assembleHap 失败，帮我分析打包日志。","expected_skills":["cangjie-hmos-build"],"forbidden_skills":["cangjie-project-init"],"min_rank":3}

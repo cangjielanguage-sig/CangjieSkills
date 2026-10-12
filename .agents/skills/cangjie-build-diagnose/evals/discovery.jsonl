@@ -1,0 +1,10 @@
+{"id":"discover-cli-link-failure","input":"纯 cjpm 命令行工程链接 undefined reference，请分析日志、修复并重新构建验证。","expected_skills":["cangjie-build-diagnose"],"forbidden_skills":["cangjie-hmos-build","cangjie-project-init"],"min_rank":3}
+{"id":"discover-type-error","input":"仓颉命令行程序 cjc 编译报 type mismatch，帮我定位错误类型并保留原功能修复。","expected_skills":["cangjie-build-diagnose"],"forbidden_skills":["cangjie-hmos-build"],"min_rank":3}
+{"id":"discover-deprecated-api","input":"升级 SDK 后仓颉命令行工具出现 deprecated API 告警，帮我确认替代接口并迁移验证。","expected_skills":["cangjie-build-diagnose"],"forbidden_skills":["cangjie-project-init","cangjie-hmos-build"],"min_rank":3}
+{"id":"discover-runtime-library","input":"仓颉命令行程序已经链接成功，但运行时报 shared library not found，请排查加载问题。","expected_skills":["cangjie-build-diagnose"],"forbidden_skills":["cangjie-hmos-app-diagnose"],"min_rank":3}
+{"id":"exclude-hvigor-failure","input":"鸿蒙工程 Hvigor 构建失败，请根据 assembleHap 的平台构建日志排查。","expected_skills":["cangjie-hmos-build"],"forbidden_skills":["cangjie-build-diagnose"],"min_rank":3}
+{"id":"exclude-no-source","input":"cjpm 工程报 no .cj file，请检查源码包目录和 src-dir 配置。","expected_skills":["cangjie-package-manage"],"forbidden_skills":["cangjie-build-diagnose"],"min_rank":3}
+{"id":"exclude-dependency-visibility","input":"cjpm 提示 can not find dependencies，帮我检查 workspace、import 和依赖可见性。","expected_skills":["cangjie-package-manage"],"forbidden_skills":["cangjie-build-diagnose"],"min_rank":3}
+{"id":"exclude-cyclic-package","input":"仓颉项目有 cyclic dependency，帮我分析包之间的 import 环。","expected_skills":["cangjie-package-manage"],"forbidden_skills":["cangjie-build-diagnose"],"min_rank":3}
+{"id":"exclude-single-main","input":"创建一个仓颉单文件 main 并用 cjc 编译运行。","expected_skills":["cangjie-cjc"],"forbidden_skills":["cangjie-build-diagnose"],"min_rank":3}
+{"id":"exclude-device-crash","input":"鸿蒙应用构建成功但在设备上崩溃，请结合 hilog 和界面状态定位。","expected_skills":["cangjie-hmos-app-diagnose"],"forbidden_skills":["cangjie-build-diagnose"],"min_rank":3}

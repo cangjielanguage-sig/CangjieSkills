@@ -1,0 +1,4 @@
+{"id":"single-main-platforms","input":"已有可用 SDK，请给出单文件 main.cj 的最小源码及 Bash、PowerShell 编译运行方式，如何避免编译失败后运行旧产物？","expected_patterns":["main","println","cjc","-o","&&","LASTEXITCODE"],"min_score":0.8}
+{"id":"import-link-load","input":"使用仓颉库时，.cjo 导入、native 库链接和运行时动态库加载分别怎样配置？","expected_patterns":[".cjo","--import-path","-L","-l","LD_LIBRARY_PATH","PATH"],"min_score":0.8}
+{"id":"incremental-full-compare","input":"如何区分 cjpm 包级增量和 cjc 函数粒度增量，并做可信的全量对照？","expected_patterns":["cjpm build -i","--incremental-compile","--experimental","compile-option","override-compile-option","全量"],"min_score":0.8}
+{"id":"cross-target-validation","input":"cjc 交叉编译前要确认哪些目标条件？目标设备不可用时应如何说明验证结果？","expected_patterns":["架构","--target","sysroot","ABI","运行","验证"],"min_score":0.8}

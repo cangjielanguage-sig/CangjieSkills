@@ -1,0 +1,4 @@
+{"id":"bash-failure-log","input":"Bash 开启 set -e 时，怎样采集 cjpm build -V 的完整日志并保留真实失败退出码？","expected_patterns":["if","cjpm build -V","2>&1","$?","退出码"],"min_score":0.8}
+{"id":"script-log-root-cause","input":"cjpm 主日志提示构建脚本失败但没有具体原因，应该如何定位？修复后 script-log 仍有旧错误怎么办？","expected_patterns":["build.cj","script-log","pre-build","post-build","历史","退出码"],"min_score":0.8}
+{"id":"api-migration-contract","input":"旧 API 被废弃后，怎样确定替代接口并验证迁移没有改变业务行为？","expected_patterns":["版本","签名","返回","副作用","重建","行为"],"min_score":0.8}
+{"id":"external-output-clean","input":"cjpm 的 target-dir 指向工程外，怀疑缓存导致旧依赖错误，怎样做全量对照而不误删文件？","expected_patterns":["target-dir","绝对路径","归属","pre-clean","增量","新目录"],"min_score":0.8}

@@ -6,6 +6,7 @@ packages:
   - cj-std
   - cj-stdx
   - cj-original-docs
+  - cj-quality
 targets:
   - codex
   - claude-code

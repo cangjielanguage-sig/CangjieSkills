@@ -1,0 +1,13 @@
+[package]
+  cjc-version = "1.0.5"
+  name = "cjdu"
+  description = "使用仓颉裸 SDK 在 Linux 上统计文件与目录表观大小"
+  version = "0.1.0"
+  target-dir = ""
+  output-type = "executable"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[dependencies]

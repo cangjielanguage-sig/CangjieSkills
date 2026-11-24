@@ -1,0 +1,12 @@
+[package]
+  name = "cjweb"
+  version = "0.1.0"
+  output-type = "executable"
+  compile-option = ""
+  cjc-version = "1.0.5"
+
+[dependencies]
+
+[target.x86_64-unknown-linux-gnu]
+  [target.x86_64-unknown-linux-gnu.bin-dependencies]
+    path-option = ["${CJWEB_STDX_DIR}"]

@@ -1,0 +1,13 @@
+[package]
+  cjc-version = "1.0.5"
+  name = "cjdu_toctou_probe"
+  description = "验证目录枚举后子项消失时 FileInfo 的行为"
+  version = "0.1.0"
+  target-dir = ""
+  output-type = "executable"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[dependencies]

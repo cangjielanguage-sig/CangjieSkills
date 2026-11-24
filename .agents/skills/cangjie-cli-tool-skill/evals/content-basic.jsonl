@@ -1,0 +1,4 @@
+{"id":"cli-io-contract","input":"仓颉 CLI 同时面向人和脚本，怎么处理机器可读输出和诊断？","expected_patterns":["stdout","stderr","退出码","TTY","格式"],"min_score":0.7}
+{"id":"cli-partial-failure","input":"仓颉目录扫描工具遇到一个文件权限不足，部分结果怎么交给脚本？","expected_patterns":["部分成功","stderr","退出码","权限"],"min_score":0.7}
+{"id":"cli-subprocess-pipes","input":"仓颉 CLI 怎么调用外部进程，避免输出过多时阻塞，还能处理超时？","expected_patterns":["stdout","stderr","argv","超时","清理"],"min_score":0.7}
+{"id":"cli-release-dependencies","input":"仓颉 CLI 只有一个可执行文件，怎么检查它能否分发？","expected_patterns":["动态依赖","运行时","--version","校验和"],"min_score":0.7}

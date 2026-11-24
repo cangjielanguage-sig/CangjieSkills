@@ -1,0 +1,5 @@
+/target/
+/probes/*/target/
+/probes/*/.probe-work/
+/tests/.smoke-work/
+/tests/.stress-work/

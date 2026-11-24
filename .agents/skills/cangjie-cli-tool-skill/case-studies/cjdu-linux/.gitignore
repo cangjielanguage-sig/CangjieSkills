@@ -1,0 +1,3 @@
+/target/
+/probes/*/target/
+/tests/.parity-work/

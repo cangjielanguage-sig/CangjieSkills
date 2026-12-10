@@ -1,10 +1,10 @@
 # Cangjie HarmonyOS Skills
 
-面向**仓颉语言 + 鸿蒙应用开发**的 AI Skills 工具集，支撑 AI 开发工具从零完成鸿蒙应用的需求分析、编码、构建与调试。
+面向**仓颉语言与鸿蒙应用开发**的 AI Skills 工具集，覆盖鸿蒙应用的需求分析、编码、构建与调试，以及仓颉命令行工具和 Web 服务工程。
 
 ## 快速安装
 
-在你的**鸿蒙项目根目录**（与 `entry`、`AppScope` 同级）执行：
+在你的**项目根目录**执行。鸿蒙项目的根目录与 `entry`、`AppScope` 同级。
 
 ```bash
 npx skills add https://gitcode.com/Cangjie-SIG/CangjieSkills.git#cangjie-harmonyos-cbgSR-6.0.2.636-compatible -a opencode -y
@@ -64,4 +64,6 @@ setup 子 Skill 会区分“已经安装”、“PATH 异常”、“安装损�
 | **互操作** | `cangjie-arkts-interop` | 仓颉与 ArkTS 互操作实战（@Interop 宏优先，库方式兜底） |
 | **标准库** | `cangjie-std` | 仓颉标准库常用功能速查（核心类型、集合、IO、网络、并发、正则等） |
 | | `cangjie-stdx` | 仓颉扩展标准库速查（JSON、日志、编码、HTTP、WebSocket、TLS 等） |
+| **应用工程** | [`cangjie-cli-tool-skill`](.agents/skills/cangjie-cli-tool-skill/SKILL.md) | 命令行参数、stdin/stdout/stderr、进程级测试与分发 |
+| | [`cangjie-scene-web-service`](.agents/skills/cangjie-scene-web-service/SKILL.md) | stdx HTTP 服务的分层、路由、错误契约、可观测性与交付 |
 | **文档兜底** | `cangjie-original-docs` | 仓颉语言 / 标准库 / 扩展标准库 / 工具链原始文档 |

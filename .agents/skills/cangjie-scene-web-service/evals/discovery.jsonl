@@ -1,0 +1,8 @@
+{"id":"discover-rest-api","input":"我想用仓颉写一个 REST API 服务，怎么做路由和统一的错误返回？","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-graceful-shutdown","input":"仓颉的 HTTP 服务怎么优雅下线？容器滚动更新时在途请求会被切断吗？","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-deploy","input":"仓颉 web 服务打包成 Docker 镜像要带哪些运行时依赖？","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-e2e-test","input":"怎么给仓颉的 http server 写端到端测试，端口冲突怎么办？","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-web-layering","input":"仓颉后端服务应该怎么分层？domain、service、handler 之间的依赖方向怎么定？","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-observability","input":"仓颉 web 服务的健康检查、Prometheus 指标和请求追踪 ID 怎么落地？","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":[],"min_rank":3}
+{"id":"exclude-web-api-only","input":"只查仓颉 stdx ClientBuilder.noProxy 的方法签名。","expected_skills":["cangjie-stdx"],"forbidden_skills":["cangjie-scene-web-service"],"min_rank":3}
+{"id":"exclude-web-hmos-client","input":"在仓颉鸿蒙客户端开发页面，用 ArkUI build 方法组织列表和加载状态。","expected_skills":["cangjie-hmos-arkui"],"forbidden_skills":["cangjie-scene-web-service"],"min_rank":3}

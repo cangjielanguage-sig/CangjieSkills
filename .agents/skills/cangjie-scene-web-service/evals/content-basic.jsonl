@@ -1,0 +1,11 @@
+{"id":"routing-405","input":"仓颉 stdx 的默认分发器够用吗？我要支持 /users/{id} 并且区分 GET 和 POST。","expected_patterns":["HttpRequestDistributor","FuncHandler","路径参数","405","serve"],"min_score":0.7}
+{"id":"error-contract","input":"帮我设计仓颉 web 服务的统一错误处理。","expected_patterns":["ErrorKind","状态码","request_id","publicMessage","协议层","413"],"min_score":0.7}
+{"id":"body-limit","input":"仓颉 web 服务怎么限制请求体大小并返回统一的错误格式？","expected_patterns":["maxRequestBodySize","绕过","中间件","分块","PAYLOAD_TOO_LARGE"],"min_score":0.8}
+{"id":"deploy-closure","input":"仓颉 web 服务静态链接后是不是就能单文件部署了？","expected_patterns":["libcangjie-runtime","libboundscheck","ldd","干净环境","不成立"],"min_score":0.8}
+{"id":"logging","input":"仓颉 web 服务怎么打结构化日志？","expected_patterns":["JsonLogger","stdx.logger","withAttrs","request_id","引擎"],"min_score":0.7}
+{"id":"e2e-test","input":"给仓颉 http server 写端到端测试的正确姿势是什么？","expected_patterns":["端口","afterBind","SyncCounter","spawn","noProxy"],"min_score":0.8}
+{"id":"middleware-order","input":"仓颉 web 服务的访问日志中间件和错误处理中间件谁在外层？","expected_patterns":["accessLog","errorMapper","最外层","状态码"],"min_score":0.7}
+{"id":"layering","input":"仓颉写 REST 服务时 service 层可以直接返回 HTTP 状态码吗？","expected_patterns":["不","ErrorKind","domain","映射","web"],"min_score":0.7}
+{"id":"config-validation","input":"仓颉 web 服务的配置怎么校验？环境变量错了应该怎么处理？","expected_patterns":["启动","一起","stderr","退出码","脱敏"],"min_score":0.7}
+{"id":"health-check","input":"仓颉 web 服务的 /healthz 里要不要检查数据库连接？","expected_patterns":["readyz","存活","就绪","不查","重启"],"min_score":0.7}
+{"id":"graceful-shutdown","input":"仓颉 HTTP 服务收到 SIGTERM 会执行 onShutdown 回调吗？","expected_patterns":["不触发","SIGTERM","示例环境","摘流量","在途请求"],"min_score":0.8}

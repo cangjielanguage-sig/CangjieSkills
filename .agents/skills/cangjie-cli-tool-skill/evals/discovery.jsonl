@@ -1,0 +1,5 @@
+{"id":"discover-cli-contract","input":"用仓颉开发一个扫描目录的 CLI，怎么设计参数、部分成功的输出和退出码？","expected_skills":["cangjie-cli-tool-skill"],"forbidden_skills":["cangjie-scene-web-service"],"min_rank":3}
+{"id":"discover-cli-process","input":"仓颉命令行工具要调用子进程，同时消耗 stdout 和 stderr，怎么做超时和测试？","expected_skills":["cangjie-cli-tool-skill"],"forbidden_skills":["cangjie-scene-web-service"],"min_rank":3}
+{"id":"discover-cli-release","input":"仓颉 CLI 生成了一个二进制，我想验收安装并核对动态依赖。","expected_skills":["cangjie-cli-tool-skill"],"forbidden_skills":["cangjie-scene-web-service"],"min_rank":3}
+{"id":"exclude-cli-api-only","input":"只查仓颉 std.argopt 的 ArgumentSpec.Full 签名与参数。","expected_skills":["cangjie-std"],"forbidden_skills":["cangjie-cli-tool-skill"],"min_rank":3}
+{"id":"exclude-cli-web-service","input":"用仓颉 stdx 写带路由和中间件的 HTTP REST 服务。","expected_skills":["cangjie-scene-web-service"],"forbidden_skills":["cangjie-cli-tool-skill"],"min_rank":3}

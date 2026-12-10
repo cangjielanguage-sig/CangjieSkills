@@ -1,0 +1,13 @@
+[package]
+  cjc-version = "1.0.5"
+  name = "cjtop"
+  description = "A Linux process monitor built with the Cangjie bare SDK"
+  version = "0.2.0"
+  target-dir = ""
+  output-type = "executable"
+  compile-option = ""
+  override-compile-option = ""
+  link-option = ""
+  package-configuration = {}
+
+[dependencies]

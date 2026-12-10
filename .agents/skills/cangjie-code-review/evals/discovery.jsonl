@@ -1,0 +1,10 @@
+{"input": "帮我审查这段仓颉代码的质量", "expected_skills": ["cangjie-code-review"], "loaded_skills": ["cangjie-code-review"], "forbidden_skills": ["cangjie-build-diagnose"], "min_rank": 1}
+{"input": "检视一下我当前仓颉工程 src 目录下的代码", "expected_skills": ["cangjie-code-review"], "loaded_skills": ["cangjie-code-review"], "forbidden_skills": ["cangjie-cjlint"], "min_rank": 1}
+{"input": "帮我 review 这个 PR 的未提交改动，重点看有没有 API 兼容性破坏", "expected_skills": ["cangjie-code-review"], "loaded_skills": ["cangjie-code-review"], "forbidden_skills": ["cangjie-build-diagnose", "cangjie-pr-review"], "min_rank": 1}
+{"input": "走查一下 utils.cj 这个仓颉文件，看看有没有并发和错误处理问题", "expected_skills": ["cangjie-code-review"], "loaded_skills": ["cangjie-code-review"], "forbidden_skills": [], "min_rank": 1}
+{"input": "我们要发新版本的 SDK，检查一下这次改动删掉的两个 public 函数会不会破坏兼容性", "expected_skills": ["cangjie-code-review"], "loaded_skills": ["cangjie-code-review"], "forbidden_skills": [], "min_rank": 1}
+{"input": "这段仓颉代码 cjpm build 编译不过，帮我修一下报错", "expected_skills": [], "loaded_skills": [], "forbidden_skills": ["cangjie-code-review"], "min_rank": null}
+{"input": "给这个仓颉函数写单元测试并跑起来", "expected_skills": [], "loaded_skills": [], "forbidden_skills": ["cangjie-code-review"], "min_rank": null}
+{"input": "cjlint 怎么屏蔽某个规则的告警", "expected_skills": ["cangjie-cjlint"], "loaded_skills": [], "forbidden_skills": ["cangjie-code-review"], "min_rank": null}
+{"input": "帮我把这段 ArkUI 代码的 @State 状态管理重构一下", "expected_skills": [], "loaded_skills": [], "forbidden_skills": ["cangjie-code-review"], "min_rank": null}
+{"input": "分析这个仓颉程序为什么运行时崩溃了，日志显示数组越界", "expected_skills": [], "loaded_skills": [], "forbidden_skills": ["cangjie-code-review"], "min_rank": null}

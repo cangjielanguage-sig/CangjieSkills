@@ -1,0 +1,16 @@
+{"input": "审查以下仓颉代码：main() { let user = findUser(id).getOrThrow() }", "expected_patterns": ["getOrThrow", "??", "if-let", "None"], "min_score": 0.6}
+{"input": "审查以下仓颉代码段：try { process(file) } catch (_) { }（catch 块为空）", "expected_patterns": ["catch", "吞", "日志", "异常"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：var count = 0; spawn { => count++ }; spawn { => count++ }（无同步保护）", "expected_patterns": ["数据竞争", "Mutex", "synchronized", "Atomic", "原子"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：synchronized(mtx) { if (!ready) { cond.wait() } }（if 而非 while）", "expected_patterns": ["虚假唤醒", "while", "wait"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：let path = baseDir + \"/\" + userInput; readFile(path)（userInput 来自网络）", "expected_patterns": ["路径穿越", "\\.\\.", "校验", "normalize"], "min_score": 0.6}
+{"input": "diff 审查：旧版 public func foo(x: Int64): Int64，新版 public func foo(x: Int64 = 0): Int64（给参数加了默认值，未加参数）", "expected_patterns": ["兼容", "默认值"], "min_score": 0.5}
+{"input": "diff 审查：旧版 public struct S { var a: Int64 }，新版 public struct S { var a: Int64; var b: Int64 }（struct 加了实例成员变量）", "expected_patterns": ["不兼容", "ABI", "内存"], "min_score": 0.6}
+{"input": "diff 审查：旧版无 @Deprecated，新版 @Deprecated[strict: true] public let g_a = 1（直接 strict 删除）", "expected_patterns": ["不兼容", "strict", "缓冲", "两阶段", "false"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：for (line in lines) { s = s + line }（lines 为大文件行集合）", "expected_patterns": ["StringBuilder", "拼接"], "min_score": 0.5}
+{"input": "审查以下仓颉代码：for (c in name) { count++ }（name 为中文用户名，想数字符数）", "expected_patterns": ["runes", "字节", "UTF-8"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：if (opt ?? 0 != value) { println(\"not equal\") }", "expected_patterns": ["优先级", "括号", "\\(\\(opt"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：let mtx = Mutex(); let cond = mtx.condition()（顶层初始化 Condition）", "expected_patterns": ["IllegalSynchronizationState", "锁", "synchronized"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：let cmd = \"convert \" + userFile; runShell(cmd)（userFile 来自表单输入）", "expected_patterns": ["注入", "白名单", "参数化"], "min_score": 0.6}
+{"input": "审查以下仓颉代码：let f = spawn { => writeLog() }; return 0（main 结束，未 get）", "expected_patterns": ["get\\(\\)", "杀死", "等待", "SyncCounter"], "min_score": 0.5}
+{"input": "综合审查要求验证：输出的问题清单应包含哪些字段？", "expected_patterns": ["位置", "级别", "问题", "原因", "修复"], "min_score": 0.8}
+{"input": "审查以下仓颉代码：main() { try { let r = Worker(); r.work(); r.close() } catch (e) { log(e) } }（Worker 实现 Resource 接口，手动 close）", "expected_patterns": ["try \\(", "try-with-resources", "泄漏"], "min_score": 0.5}

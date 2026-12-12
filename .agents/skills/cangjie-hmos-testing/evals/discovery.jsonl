@@ -1,0 +1,3 @@
+{"id":"discover-arkui-ui-unit-test","input":"帮我给鸿蒙页面的仓颉组件写单元测试，断言点击后的状态变化和渲染属性。","expected_skills":["cangjie-hmos-testing"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-app-spec-device-eval","input":"对已有的鸿蒙 app 按 spec 做设备级回归评测，最后要评测报告。","expected_skills":["cangjie-hmos-testing"],"forbidden_skills":[],"min_rank":3}
+{"id":"discover-ui-test-not-build","input":"仓颉写的鸿蒙组件测试跑不起来，不是构建报错，是测试用例没有被执行。","expected_skills":["cangjie-hmos-testing"],"forbidden_skills":["cangjie-hmos-build"],"min_rank":4}

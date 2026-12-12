@@ -24,7 +24,7 @@ description: "仓颉鸿蒙测试能力路由。用于为 HarmonyOS 应用的执�
 
 当目标是 ArkUI 页面或组件的单元级验证，并涉及组件渲染、状态变化、事件回调、交互行为、依赖替身、断言或 UI 测试代码时，读取并遵循 [references/hmos-ui/SKILL.md](references/hmos-ui/SKILL.md)。典型输入是页面或组件源码、待测行为、测试工程或已有测试文件，而不是完整应用的 spec-first 设备评测任务。
 
-UI 单元测试待补充
+该子 Skill 覆盖：UI 测试三层模型（`std.unittest` 底座、TestRunner/AbilityDelegator 适配、`ohos.ui_test` 控件驱动）、宿主页注入式被测视图、`waitForComponent` 等待链与 inspector 属性断言、测试套注册与 `aa test`/xdevice 执行链路、设备预置与常见故障排障。`.cj` 写入仍须配对加载 `cangjie-lang-features` 与 `cangjie-std`；组件编码规则见 `cangjie-hmos-arkui`；Hvigor/ohpm 构建失败转 `cangjie-hmos-build`。
 
 ## 选择规则
 

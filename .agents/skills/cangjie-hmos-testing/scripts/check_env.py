@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""cangjie-hmos-auto-case-eval 环境一键自检（新设备一次性验证）。
+"""cangjie-hmos-testing-app 环境一键自检（新设备一次性验证）。
 
 合并 SKILL.md Phase -1 P1 的自检清单：
   1. DevEco 根目录有效（jbr / sdk 子目录存在）

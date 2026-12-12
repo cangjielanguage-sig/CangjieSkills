@@ -1,5 +1,5 @@
 ---
-name: "cangjie-hmos-auto-case-eval"
+name: "cangjie-hmos-testing-app"
 description: "Spec-first test generation AND evaluation for EXISTING HarmonyOS apps (no app code generation). Builds the as-is repo, installs on device, generates atomic unittest cases from spec only, runs them on-device and produces an evaluation report. Invoke when user provides an app repo + spec and wants 测试用例生成/真机评测/输出评测报告 (spec-first eval, 已有app测试流水线)."
 ---
 

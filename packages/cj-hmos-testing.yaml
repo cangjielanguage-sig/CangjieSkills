@@ -1,0 +1,5 @@
+name: cj-hmos-testibg
+version: "1.0.0"
+description: ArkUI UI单元测试和鸿蒙应用测试
+skills:
+  - cangjie-hmos-testing

@@ -19,7 +19,7 @@ description: "Routing gateway for broad Cangjie tasks and .cj code filling. Use 
 6. cjpm/cjc 构建失败、告警或废弃 API 迁移：加载 `cangjie-build-diagnose`；存在真实包管理信号时配合 `cangjie-package-manage`。HarmonyOS 工程仍使用 `cangjie-hmos-build` 作为完整构建入口。
 7. 仓颉命令行工具的参数、标准流、外部进程、退出码、进程级测试或分发：加载 `cangjie-cli-tool-skill`。
 8. 仓颉 HTTP 服务端的路由、中间件、错误契约、可观测性或交付：加载 `cangjie-scene-web-service`，用 `cangjie-stdx` 核对扩展库接口。
-9. 已有 HarmonyOS 应用结合 spec 生成测试用例、执行真机或模拟器回归并输出评测报告：加载 `cangjie-hmos-auto-case-eval`。白屏、崩溃、ANR 或单点交互故障诊断仍使用 `cangjie-hmos-app-diagnose`；仅构建失败仍使用 `cangjie-hmos-build`。
+9. 已有 HarmonyOS 应用测试和ArkUI UI单元测试：加载 `cangjie-hmos-testing`。
 
 ## 如何加载 cangjie-package-manage
 
@@ -56,7 +56,7 @@ description: "Routing gateway for broad Cangjie tasks and .cj code filling. Use 
 - 标准库或扩展库 API：使用 `cangjie-std` 或 `cangjie-stdx`。
 - HarmonyOS stdx 二进制配置：使用 `cangjie-hmos-stdx`。
 - ArkTS 互操作：使用 `cangjie-arkts-interop`。
-- 已有鸿蒙应用的 spec-first 自动化测试与设备评测：使用 `cangjie-hmos-auto-case-eval`。
+- 已有鸿蒙应用测试和ArkUI UI单元测试：使用 `cangjie-hmos-testing`。
 
 ## 输出要求
 

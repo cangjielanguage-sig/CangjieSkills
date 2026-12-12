@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""cangjie-hmos-auto-case-eval 批处理驱动脚本（skill 的脚本化入口）。
+"""cangjie-hmos-testing-app 批处理驱动脚本（skill 的脚本化入口）。
 
 定位：
   1. 没有 code-gen：被测实现就是 repo 现状，Step 0 只有 0_preflight/0_build/0_install_launch。
@@ -206,7 +206,7 @@ def cmd_init(args):
     (out_dir / tests_pkg_dir).mkdir(parents=True, exist_ok=True)
 
     cfg = {
-        "schema": "cangjie-hmos-auto-case-eval/run_config@1",
+        "schema": "cangjie-hmos-testing-app/run_config@1",
         "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "app": app,
         "spec": str(spec),

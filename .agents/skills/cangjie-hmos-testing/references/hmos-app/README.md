@@ -1,4 +1,4 @@
-# cangjie-hmos-auto-case-eval
+# cangjie-hmos-testing-app
 
 面向**已有 HarmonyOS app 实现**的自动化评测流水线：输入 app 源码与需求文档
 （spec），自动完成 **测试用例生成 → 设备安装执行 → 评测报告输出**。
@@ -68,7 +68,7 @@ setx HDC_PATH "D:\DevEco Studio\software\DevEco Studio\sdk\default\openharmony\t
 复制以下模板，替换路径参数后发给编码 agent：
 
 ```text
-请使用 cangjie-hmos-auto-case-eval skill 对指定 HarmonyOS app 做完整自动化评测：
+请使用 cangjie-hmos-testing-app skill 对指定 HarmonyOS app 做完整自动化评测：
 - spec（需求文档）：myapp\feature.md
 - 被测 app 仓库（可构建的源码目录）：myapp
 - 评测输出目录：myapp\results\myapp_spec_eval

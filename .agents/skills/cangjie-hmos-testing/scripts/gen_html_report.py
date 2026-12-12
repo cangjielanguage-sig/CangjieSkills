@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""cangjie-hmos-auto-case-eval HTML 报告生成（仅标准库）。
+"""cangjie-hmos-testing-app HTML 报告生成（仅标准库）。
 
 从评测输出目录读取 eval_report.md + run_config.json，生成同目录下的
 eval_report.html（单文件自包含，样式与 task1-9 汇总报告一致，
@@ -138,7 +138,7 @@ def main():
         cfg = json.load(open(cfg_path, encoding="utf-8"))
 
     title_m = re.search(r"^#\s+(.+)$", md, re.M)
-    title = title_m.group(1).strip() if title_m else "%s cangjie-hmos-auto-case-eval 评测报告" % cfg.get("app", "")
+    title = title_m.group(1).strip() if title_m else "%s cangjie-hmos-testing-app 评测报告" % cfg.get("app", "")
     tables = parse_tables(md)
 
     # 用例表：表头含 结果
@@ -279,7 +279,7 @@ def main():
         H.append('<p class="muted">无耗时数据。</p>')
     H.append("</section>")
 
-    H.append('<footer>cangjie-hmos-auto-case-eval 自动生成 · 数据来源 eval_report.md / run_config.json · '
+    H.append('<footer>cangjie-hmos-testing-app 自动生成 · 数据来源 eval_report.md / run_config.json · '
              '生成日期见报告标题</footer>')
     H.append("</div></body></html>")
 

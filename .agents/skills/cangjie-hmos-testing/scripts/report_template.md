@@ -1,4 +1,4 @@
-# 【app 中文名】 cangjie-hmos-auto-case-eval 评测报告
+# 【app 中文名】 cangjie-hmos-testing-app 评测报告
 
 - spec：【spec 文件名】
 - repo：【被测仓库路径】

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""cangjie-hmos-auto-case-eval 一键快速启动：环境自检 → init → 打印 agent 启动指令。
+"""cangjie-hmos-testing-app 一键快速启动：环境自检 → init → 打印 agent 启动指令。
 
 合并 check_env.py 与 run_pipeline.py init/status：
   python start.py --spec <spec.md> --repo <App仓库根> --out-dir <输出根> \
@@ -83,7 +83,7 @@ def main():
 run 已就绪。把下面这段原样发给编码 agent（Trae 等）即可开工：
 
 ---
-请执行 cangjie-hmos-auto-case-eval skill 的批处理流水线（已有 app 实现，禁止生成/改写 app 代码）。
+请执行 cangjie-hmos-testing-app skill 的批处理流水线（已有 app 实现，禁止生成/改写 app 代码）。
 配置：{out / "run_config.json"}（单一事实来源，所有文件读写路径以此为准）
 范围：stages={stages}（终点为评测报告 eval_report.md + eval_report.html）
 纪律：按 SKILL.md「运行契约」执行——每步写 logs/<step>.done 与 manifest.jsonl 审计；

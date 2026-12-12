@@ -1,5 +1,0 @@
-name: cj-hmos-auto-case-eval
-version: "1.0.0"
-description: 基于需求规格为已有鸿蒙应用生成自动化测试用例，执行设备回归并输出评测报告。
-skills:
-  - cangjie-hmos-auto-case-eval

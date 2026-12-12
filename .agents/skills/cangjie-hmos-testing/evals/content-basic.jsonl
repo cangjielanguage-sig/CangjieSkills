@@ -1,0 +1,4 @@
+{"id":"ui-unit-test-button","input":"给鸿蒙应用的 Button 组件写仓颉 ArkUI 单元测试，在 ohosTest 测试包里断言 align 属性的渲染结果。","expected_patterns":["hmos-ui","list_test.cj","waitForComponent","modtestView"],"min_score":0.6}
+{"id":"ui-unit-test-inspector","input":"仓颉 ArkUI UI 测试里怎么断言组件属性？inspector 断言的期望值格式是什么？","expected_patterns":["getInspectorByKey","\\\"\\\"","@Expect","$attrs"],"min_score":0.6}
+{"id":"ui-test-execute","input":"写好的仓颉 ArkUI 单元测试怎么在真机上跑？aa test 命令和设备预置怎么做？","expected_patterns":["aa test","OpenHarmonyTestRunner","persist.ace.testmode.enabled","Class#case"],"min_score":0.6}
+{"id":"app-spec-eval","input":"这是已有的 HarmonyOS 应用仓库和需求 spec，帮我做真机评测并输出评测报告。","expected_patterns":["hmos-app","eval_report","hvigorw assembleHap"],"min_score":0.6}

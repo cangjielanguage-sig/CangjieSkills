@@ -57,6 +57,7 @@ setup 子 Skill 会区分“已经安装”、“PATH 异常”、“安装损�
 | | `cangjie-hmos-evolution` | 仅沉淀 BUILD SUCCESSFUL 后的已验证经验，失败排查优先复用历史记录 |
 | | `cangjie-hmos-stdx` | 鸿蒙项目 stdx 依赖自动解压与 `entry/cjpm.toml` 路径配置 |
 | | `cangjie-hmos-app-diagnose` | 构建成功后采集截图、控件树和 hilog 并生成交互场景；嵌套 `deveco-cli-enhance` 补充诊断能力，或按明确请求加载 `deveco-cli-setup` 准备 CLI 环境 |
+| | `cangjie-hmos-auto-case-eval` | 对已有鸿蒙应用按 spec 生成原子测试用例，执行设备回归并输出 Markdown/HTML 评测报告 |
 | **仓颉语言** | `cangjie-lang-features` | 仓颉语言核心特性优先参考（语法、类型、泛型、并发、项目管理等） |
 | **工具链** | `cangjie-cjc` | 单文件与源码包编译、编译/链接选项、交叉编译与增量编译 |
 | | `cangjie-build-diagnose` | cjpm/cjc 日志解析，语法、类型、废弃 API、依赖、链接与平台问题修复及重建验证 |

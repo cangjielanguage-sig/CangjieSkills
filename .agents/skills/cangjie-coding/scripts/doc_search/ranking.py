@@ -3,12 +3,34 @@ from __future__ import annotations
 import argparse
 import re
 
-from .backend import load_records
-from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
-from .constants import BROAD_ROUTING_ROOTS, GENERIC_ARGUMENT_TERMS, NON_ACTION_QUERY_TERMS
-from .content import matching_snippets, normalized_search_record
+from .catalog import (
+    normalized_selector,
+    normalized_title,
+    selected_domains,
+    selected_kinds,
+)
+from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
+from .content import matching_snippets
+from .hybrid import (
+    evidence,
+    fields_for,
+    lexical_hits,
+    question_hits,
+    recall,
+)
+from .intent import unsupported_request
 from .models import Hit
-from .query import domain_match, folded_term_present, routing_terms_for, with_identifier_aliases
+from .query import (
+    domain_match,
+    folded_term_present,
+    operator_term,
+    routing_terms_for,
+    with_identifier_aliases,
+)
+from .scoped import route
+from .signals import Plan
+from .support import qualified_member, supported
+from .symbols import qualified_candidates
 
 
 def manifest_hits(
@@ -23,22 +45,48 @@ def manifest_hits(
     kinds = selected_kinds(args)
     phrase = query.casefold()
     hits: list[Hit] = []
-    for record in records if records is not None else load_records():
+    operator = operator_term(query)
+    if records is None and not args.all_terms and getattr(args, "strategy", "hybrid") != "baseline":
+        if unsupported_request(query):
+            return []
+        result = route(query, args)
+        if result is not None:
+            return result if limit is None else result[: args.max_results if limit == -1 else limit]
+    candidates, scores, plan = recall(query, terms, args, domains, kinds)
+    if records is not None:
+        allowed = {r["id"] for r in records}
+        candidates = [r for r in candidates if r["id"] in allowed]
+    actual_limit = args.max_results if limit == -1 else limit
+    if getattr(args, "strategy", "hybrid") == "baseline":
+        return lexical_hits(candidates, scores, plan, terms, args)[:actual_limit]
+    candidates, matches = qualified_candidates(query, candidates, scores, domains)
+    if plan.question:
+        return question_hits(candidates, scores, plan, query, terms, args, matches)[:actual_limit]
+    tokens = query.split()
+    for record in candidates:
         if not domain_match(record, domains) or (kinds and record.get("kind") not in kinds):
             continue
-        signatures = record.get("signatures") or ([record.get("signature", "")] if record.get("signature") else [])
-        # Examples often contain the only searchable combination of cooperating
-        # API names. Cache normalized fields so repeated --query values scan the
-        # in-memory index without reparsing every page for each query.
-        normalized, all_text = normalized_search_record(
-            str(record.get("id", "")), str(record.get("title", "")),
-            str(record.get("summary", "")), str(record.get("path", "")),
-            " ".join(signatures),
-        )
+        normalized, all_text = fields_for(record)
         present = [term for term in terms if folded_term_present(all_text, term)]
         if (args.all_terms and len(present) != len(terms)) or (not args.all_terms and not present):
             continue
         score = len(present) * 50
+        quality = matches.get(record["id"], 0)
+        if quality:
+            score += 1200 + 300 * quality
+        elif (
+            len(tokens) == 2
+            and record["kind"] == "api-member"
+            and (
+                record["title"].startswith((tokens[0] + ".", tokens[0] + "<"))
+                and record["title"].endswith("." + tokens[1])
+            )
+        ):
+            score += 850
+        elif qualified_member(query, record):
+            score += 1100
+        if operator and operator in normalized["title"] and record.get("domain") == "language":
+            score += 1300
         if len(present) == len(terms):
             score += 80
         # Multi-word coding queries conventionally put the subject first
@@ -46,7 +94,9 @@ def manifest_hits(
         # when generic trailing words appear in several unrelated pages.
         if len(terms) > 1 and len(terms[0]) >= 2 and folded_term_present(normalized["id"], terms[0]):
             score += 120
-        elif len(terms) > 1 and len(terms[0]) >= 2 and folded_term_present(normalized["title"], terms[0]):
+        elif (
+            len(terms) > 1 and len(terms[0]) >= 2 and folded_term_present(normalized["title"], terms[0])
+        ):
             score += 90
         if len(terms) > 1 and len(terms[0]) >= 2:
             intent_terms = [term for term in terms[1:] if term not in NON_ACTION_QUERY_TERMS]
@@ -56,11 +106,12 @@ def manifest_hits(
             # even when generated core-type pages are also tagged as language.
             # Receiver/action boosts are useful for mixed-domain API lookup but
             # would otherwise crowd the requested guide leaf out of the result.
-            is_api_surface = (
-                str(record.get("path", "")).startswith("api/")
-                and domains != {"language"}
-            )
-            if is_api_surface and has_intent_match and re.match(rf"^{re.escape(terms[0])}(?:$|[<.(\s])", subject_title):
+            is_api_surface = str(record.get("path", "")).startswith("api/") and domains != {"language"}
+            if (
+                is_api_surface
+                and has_intent_match
+                and re.match(rf"^{re.escape(terms[0])}(?:$|[<.(\s])", subject_title)
+            ):
                 # Treat the first query token as the requested receiver/type.
                 # This keeps `Array Float64 initialization` on Array.init even
                 # though another constructor page mentions both Array and Float64.
@@ -72,21 +123,21 @@ def manifest_hits(
                     for part in id_parts[:-1]
                 )
                 or (
-                record.get("kind") in {"api-type", "api-package"}
-                and bool(id_parts)
-                and folded_term_present(with_identifier_aliases(id_parts[-1]).casefold(), terms[0])
+                    record.get("kind") in {"api-type", "api-package"}
+                    and bool(id_parts)
+                    and folded_term_present(with_identifier_aliases(id_parts[-1]).casefold(), terms[0])
                 )
                 or (terms[0] == "string" and "unicodestringextension" in id_parts)
             )
             if receiver_match and has_intent_match:
                 score += 350
             action_segment = id_parts[-1] if id_parts else ""
-            summary_receiver_match = (
-                is_api_surface
-                and folded_term_present(normalized["summary"], terms[0])
+            summary_receiver_match = is_api_surface and folded_term_present(
+                normalized["summary"], terms[0]
             )
             action_matches = {
-                term for term in intent_terms
+                term
+                for term in intent_terms
                 if folded_term_present(action_segment, term)
                 or folded_term_present(normalized["title"], term)
             }
@@ -122,16 +173,21 @@ def manifest_hits(
             # Once the subject overview is known, prefer the leaf whose own
             # label names the requested operation over sibling leaves that only
             # inherit the term from their parent index.
-            score += 220 * sum(
-                1 for term in terms[1:] if folded_term_present(leaf_label, term)
-            )
+            score += 220 * sum(1 for term in terms[1:] if folded_term_present(leaf_label, term))
         # A qualified package/type prefix is an explicit routing request.
         # Without this boost, `std.math abs sqrt` tied with std.math.numeric
         # because both pages happened to mention the same function names.
         record_id = normalized["id"]
         if record_id and phrase.startswith(record_id + " "):
             score += 320
-        coverage_weights = {"id": 350, "signature": 300, "title": 250, "summary": 150, "path": 100, "content": 40}
+        coverage_weights = {
+            "id": 350,
+            "signature": 300,
+            "title": 250,
+            "summary": 150,
+            "path": 100,
+            "content": 40,
+        }
         for key, weight in coverage_weights.items():
             value = normalized.get(key, "")
             if terms and all(folded_term_present(value, term) for term in terms):
@@ -157,14 +213,32 @@ def manifest_hits(
             # usually more useful than a neighboring specialized guide whose
             # project snippet happens to contain the same words.
             score += 260
-        hits.append(Hit(score, record, tuple(present)))
+        if len(terms) == 1 and (
+            record["kind"] in {"api-package", "guide-topic", "example-category", "api-type"}
+            and (record_id.split(".")[-1] == terms[0] or normalized_title(record) == terms[0])
+        ):
+            score += 1200
+        if len(terms) >= 4 and record["kind"] == "example-leaf":
+            anchors = set(present) - NON_ACTION_QUERY_TERMS - {"class", "type", "func"}
+            if len(anchors) >= 3 and terms[0] in present and not terms[0].startswith("cj"):
+                score += 190 * len(anchors)
+        if "standard" in terms and record.get("domain") == "std":
+            score += 500
+        rank = scores[record["id"]]
+        score += round(3 * rank)
+        hit = Hit(score, record, tuple(present), approximate=quality in (1, 2))
+        if getattr(args, "explain", False):
+            evidence(hit, normalized, rank)
+        hits.append(hit)
     hits.sort(key=lambda hit: (-hit.score, hit.record.get("level", 99), hit.record.get("path", "")))
-    actual_limit = args.max_results if limit == -1 else limit
+    if not any(matches.get(hit.record["id"]) for hit in hits) and not supported(terms, hits, query):
+        return []
     selected = hits if actual_limit is None else hits[:actual_limit]
     if actual_limit is not None:
         for hit in selected:
-            hit.matched_snippets = matching_snippets(hit.record, terms)
+            hit.matched_snippets = matching_snippets(hit.record, list(hit.matched_terms))
     return selected
+
 
 def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
     """Hide generic roots and diversify results across uncovered query terms."""
@@ -181,11 +255,12 @@ def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
     selected: list[Hit] = []
     covered: set[str] = set()
     positions = {id(hit): index for index, hit in enumerate(candidates)}
+    gain = 8 if Plan.build(query, routing_terms_for(query), True).question else 160
     while candidates and len(selected) < limit:
         best = max(
             candidates,
             key=lambda hit: (
-                hit.score + 160 * len(set(hit.matched_terms) - covered),
+                hit.score + (gain * len(set(hit.matched_terms) - covered) if selected else 0),
                 1 if str(hit.record.get("kind", "")).endswith("leaf") else 0,
                 int(hit.record.get("level", 0)),
                 -positions[id(hit)],
@@ -194,7 +269,6 @@ def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
         candidates.remove(best)
         selected.append(best)
         covered.update(best.matched_terms)
-    terms = routing_terms_for(query)
     for hit in selected:
-        hit.matched_snippets = matching_snippets(hit.record, terms)
+        hit.matched_snippets = matching_snippets(hit.record, list(hit.matched_terms))
     return selected

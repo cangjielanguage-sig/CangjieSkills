@@ -2,22 +2,46 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 import time
 from pathlib import Path
 
-from .backend import load_pages, load_records
+from edition import CANGJIE
+
+from .backend import configure_backend, current_backend, load_pages, load_records
 from .catalog import build_catalog
 from .constants import DEFAULT_MAX_CHARS, DEFAULT_MAX_PAGES
-from .expansion import enforce_expansion_limits, expand_records, expansion_payload, keep_bounded_roots
-from .output import append_trace, batch_match_payload, print_expansion, print_manifest, rendered
+from .expansion import (
+    enforce_expansion_limits,
+    expand_records,
+    expansion_payload,
+    keep_bounded_roots,
+)
+from .output import (
+    append_trace,
+    batch_match_payload,
+    print_expansion,
+    print_manifest,
+    rendered,
+)
 from .query import routing_terms_for
 from .ranking import compact_routing_hits, manifest_hits
 from .resolve import resolve_query_batch_tolerant
+from .signals import STOP, Plan
+from .sqlite_backend import SQLiteBackend
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Search layered Cangjie 1.0.5 docs.")
+    parser = argparse.ArgumentParser(description=f"Search the Cangjie {CANGJIE} SQLite knowledge base.")
+    parser.add_argument(
+        "--strategy",
+        choices=("baseline", "rules", "hybrid"),
+        default="hybrid",
+        help="BM25, rules only, or rules with offline tree reranking (default)",
+    )
+    parser.add_argument("--db", type=Path, help=f"Use an alternate {CANGJIE} knowledge.sqlite3")
+    parser.add_argument("--explain", action="store_true", help="Show ranking evidence")
     parser.add_argument("query", nargs="*", help="Words, qualified symbol, or subtree name")
     parser.add_argument(
         "--query",
@@ -26,7 +50,12 @@ def parse_args() -> argparse.Namespace:
         default=[],
         help="Independent compact query; repeat to batch several lookups in one process",
     )
-    parser.add_argument("--domain", action="append", default=[], help="language/std/stdx/tools/api/examples/all; repeatable")
+    parser.add_argument(
+        "--domain",
+        action="append",
+        default=[],
+        help="language/std/stdx/tools/api/examples/all; repeatable",
+    )
     parser.add_argument("--kind", action="append", default=[], help="Filter manifest kind; repeatable")
     parser.add_argument("--max-results", type=int, default=3, help="Maximum results, 1-30 (default: 3)")
     parser.add_argument("--all-terms", action="store_true", help="Require all query terms")
@@ -43,10 +72,18 @@ def parse_args() -> argparse.Namespace:
         help="Exact document ID or path to expand; repeat to combine subtrees",
     )
     parser.add_argument("--depth", type=int, help="Maximum descendant distance for subtree expansion")
-    parser.add_argument("--estimate", action="store_true", help="With --view indexes/leaves, size expansion without page bodies")
+    parser.add_argument(
+        "--estimate",
+        action="store_true",
+        help="With --view indexes/leaves, size expansion without page bodies",
+    )
     parser.add_argument("--max-pages", type=int, default=DEFAULT_MAX_PAGES, help="Expansion page limit")
-    parser.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="Expansion character limit")
-    parser.add_argument("--force", action="store_true", help="Allow an expansion beyond page/character limits")
+    parser.add_argument(
+        "--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="Expansion character limit"
+    )
+    parser.add_argument(
+        "--force", action="store_true", help="Allow an expansion beyond page/character limits"
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON")
     parser.add_argument(
         "--trace-file",
@@ -55,9 +92,12 @@ def parse_args() -> argparse.Namespace:
     )
     return parser.parse_args()
 
+
 def main() -> int:
     started = time.perf_counter()
     args = parse_args()
+    if args.db is not None:
+        configure_backend(SQLiteBackend(current_backend().skill_root, args.db))
     if not 1 <= args.max_results <= 30:
         raise SystemExit("--max-results must be between 1 and 30")
     if args.depth is not None and args.depth < 0:
@@ -67,10 +107,14 @@ def main() -> int:
     if args.max_chars < 1:
         raise SystemExit("--max-chars must be at least 1")
     positional_query = " ".join(args.query).strip()
-    queries = ([positional_query] if positional_query else []) + [item.strip() for item in args.batch_queries if item.strip()]
-    query = queries[0] if len(queries) == 1 else ""
-    terms = routing_terms_for(query)
+    queries = ([positional_query] if positional_query else []) + [
+        item.strip() for item in args.batch_queries if item.strip()
+    ]
+    if args.trace_file and args.trace_file.resolve() == current_backend().database.resolve():
+        raise SystemExit("--trace-file must not refer to the knowledge database")
     try:
+        if any(len(item) > 2000 or len(routing_terms_for(item)) > 80 for item in queries):
+            raise ValueError("query too long; repeat --query for independent intents")
         if args.view == "matches" and args.node:
             raise ValueError("--node requires --view indexes or --view leaves")
         if args.view == "matches" and (args.depth is not None or args.estimate or args.force):
@@ -88,41 +132,70 @@ def main() -> int:
             payload = expansion_payload(args.view, roots, pages, args.estimate, warnings)
             output = (
                 json.dumps(payload, ensure_ascii=False, indent=2)
-                if args.json else rendered(print_expansion, payload, args.estimate)
+                if args.json
+                else rendered(print_expansion, payload, args.estimate)
             )
             sys.stdout.write(output + ("" if output.endswith("\n") else "\n"))
-            append_trace(args, {
-                "mode": args.view, "queries": queries, "result_count": len(payload["pages"]),
-                "result_ids": [item["id"] for item in payload["pages"]],
-                "content_characters": payload["stats"]["characters"], "response_characters": len(output),
-                "warnings": warnings,
-            }, started)
+            append_trace(
+                args,
+                {
+                    "mode": args.view,
+                    "queries": queries,
+                    "result_count": len(payload["pages"]),
+                    "result_ids": [item["id"] for item in payload["pages"]],
+                    "content_characters": payload["stats"]["characters"],
+                    "response_characters": len(output),
+                    "warnings": warnings,
+                },
+                started,
+            )
         else:
             groups = []
             outputs = []
             seen_documents: dict[str, str] | None = {} if len(queries) > 1 else None
             for item in queries:
                 item_terms = routing_terms_for(item)
-                if not item_terms:
-                    raise ValueError(f"query must contain at least one word: {item!r}")
-                item_hits = compact_routing_hits(
-                    manifest_hits(item, item_terms, args, limit=None), item, args.max_results
-                )
+                # Emoji-only and unsupported inputs are empty matches, never
+                # grounds for dropping valid sibling questions from a batch.
+                hits = manifest_hits(item, item_terms, args, limit=None) if item_terms else []
+                if args.strategy == "baseline":
+                    item_hits = hits[: args.max_results]
+                else:
+                    item_hits = compact_routing_hits(hits, item, args.max_results)
+                if Plan.build(item, item_terms, True).question:
+                    item_terms = [x for x in item_terms if x.isascii() and x not in STOP]
                 groups.append((item, item_terms, item_hits))
-                outputs.append(rendered(print_manifest, item_hits, item, item_terms, seen_documents))
+                if not args.json:
+                    outputs.append(
+                        rendered(print_manifest, item_hits, item, item_terms, seen_documents)
+                    )
             if args.json:
                 result = batch_match_payload(groups)
-                output = json.dumps(result[0]["results"] if len(result) == 1 else {"queries": result}, ensure_ascii=False, indent=2)
+                output = json.dumps(
+                    result[0]["results"] if len(result) == 1 else {"queries": result},
+                    ensure_ascii=False,
+                    indent=2,
+                )
             else:
                 output = "\n".join(part.rstrip() for part in outputs) + "\n"
             sys.stdout.write(output + ("" if output.endswith("\n") else "\n"))
-            append_trace(args, {
-                "mode": "matches", "queries": queries,
-                "result_count": sum(len(item_hits) for _, _, item_hits in groups),
-                "result_ids": [str(hit.record["id"]) for _, _, item_hits in groups for hit in item_hits],
-                "response_characters": len(output),
-            }, started)
-    except ValueError as exc:
-        append_trace(args, {"mode": args.view, "queries": queries, "error": str(exc)}, started)
+            append_trace(
+                args,
+                {
+                    "mode": "matches",
+                    "queries": queries,
+                    "result_count": sum(len(item_hits) for _, _, item_hits in groups),
+                    "result_ids": [
+                        str(hit.record["id"]) for _, _, item_hits in groups for hit in item_hits
+                    ],
+                    "response_characters": len(output),
+                },
+                started,
+            )
+    except (ValueError, sqlite3.Error, OSError) as exc:
+        if not isinstance(exc, OSError):
+            append_trace(args, {"mode": args.view, "queries": queries, "error": str(exc)}, started)
         raise SystemExit(str(exc)) from exc
+    finally:
+        current_backend().close()
     return 0
